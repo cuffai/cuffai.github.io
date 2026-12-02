@@ -24,7 +24,7 @@ ul{padding-left:20px}
 <main>
 <p><a class="back" href="./">← Cuff AI</a></p>
 <h1>Privacy</h1>
-<p class="meta">Applies to the Cuff AI desktop app, Cuff AI Web, the phone remote and the Cuff AI Chrome extension. Last updated November 18, 2026.</p>
+<p class="meta">Applies to the Cuff AI desktop app, the web console, Cuff AI Web, the phone remote and the Cuff AI Chrome extension. Last updated December 2, 2026.</p>
 
 <h2>The short version</h2>
 <p>Cuff works on your device. It doesn't sell data, show ads or track you across sites. What it records about AI agents stays on your computer unless you choose to sync it to your phone, and that sync is end-to-end encrypted.</p>
@@ -48,7 +48,15 @@ ul{padding-left:20px}
 <ul>
 <li>A Cuff account is your email address, your plan and your AI usage for the current billing period.</li>
 <li>Payments are handled by Stripe. Cuff never sees your card number.</li>
-<li>If you use Cuff's AI (Pro), your prompts go to the AI provider to be answered and aren't stored by Cuff after the answer.</li>
+<li>If you use Cuff's AI (Pro), your prompts go to the AI provider (Anthropic) to be answered and aren't stored by Cuff after the answer.</li>
+</ul>
+
+<h2>The web console</h2>
+<ul>
+<li>When your organisation uses the console, Cuff stores what it needs to run it: your staff's names and work emails, your single sign-on and SCIM settings, computer names, the AI agents the scan found on each computer, your policies, and the audit log of every change.</li>
+<li>This data is stored in Canada (Supabase, AWS Montreal region) and is protected by row-level security, so one organisation can't see another's.</li>
+<li>Keys, passwords and tokens the scan finds are removed on the computer before anything is reported to the console.</li>
+<li>If your organisation closes its account and asks in writing, its data is deleted from the live database within 30 days, and you can export your audit log first. A free pilot that ends without a paid plan is deleted 60 days after it ends, after one email reminder. Daily backups roll off after 7 days.</li>
 </ul>
 
 <h2>This website</h2>
@@ -57,8 +65,14 @@ ul{padding-left:20px}
 <li>No cookies, no IP address, no device or browser details and no identifier are stored, so a visit can't be tied to you. If your browser sends "Do Not Track", nothing is counted.</li>
 </ul>
 
+<h2>Privacy officer</h2>
+<p>Andrew Sterling, Founder, is Cuff AI's Privacy Officer and is responsible for how Cuff handles personal information.</p>
+<p>To ask a question, see or correct your information, have your account deleted, or report a privacy or security concern, email <a href="mailto:info.cuffai@gmail.com">info.cuffai@gmail.com</a>. We reply within 30 days, and to security reports within 2 business days.</p>
+<p>If we learn of a security incident involving your organisation's data, we tell you within 72 hours of confirming it.</p>
+<p>If you're not satisfied with our answer, you can contact the <a href="https://www.priv.gc.ca/">Office of the Privacy Commissioner of Canada</a>, or for Quebec residents, the <a href="https://www.cai.gouv.qc.ca/">Commission d'accès à l'information du Québec</a>.</p>
+
 <h2>Your choices</h2>
-<p>You can clear the extension's activity from its popup, unlink the desktop app with <code>cuff chrome disconnect</code>, sign out at any time, and ask for your account to be deleted by contacting us through the website.</p>
+<p>You can clear the extension's activity from its popup, unlink the desktop app with <code>cuff chrome disconnect</code>, sign out at any time, and ask for your account to be deleted by emailing <a href="mailto:info.cuffai@gmail.com">info.cuffai@gmail.com</a>.</p>
 <p class="meta">See also the <a href="terms.html">Terms of Service</a> and <a href="security.html">Security</a>.</p>
 </main>
 <script>
