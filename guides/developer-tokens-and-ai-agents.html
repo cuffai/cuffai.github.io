@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Your developers' tokens and their AI agents: a 30-minute check for IT | Cuff AI</title>
+<meta name="description" content="Where GitHub and cloud tokens live on developer laptops, why AI coding agents can reach them, and a 30-minute check IT can run this week.">
+<link rel="icon" href="../icon-192.png">
+<link rel="canonical" href="https://cuffai.ca/guides/developer-tokens-and-ai-agents.html">
+<meta property="og:title" content="Your developers' tokens and their AI agents: a 30-minute check for IT">
+<meta property="og:description" content="Where the keys to your code live, why AI agents can reach them, and how to lock it down.">
+<meta property="og:image" content="https://cuffai.ca/press/cuff-linkedin-post-antivirus.png">
+<style>
+:root{--bg:#F5F6F8;--surface:#FFFFFF;--hair:rgba(20,24,33,.09);--ink:#0F131B;--ink2:#4B5363;--ink3:#6E7684;color-scheme:light}
+@media (prefers-color-scheme: dark){:root{--bg:#0B0D11;--surface:#171A21;--hair:rgba(255,255,255,.08);--ink:#F3F5F8;--ink2:#AAB2C0;--ink3:#8790A0;color-scheme:dark}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+main{max-width:680px;margin:0 auto;padding-block:48px 72px;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+a{color:inherit}
+h1{font-size:34px;letter-spacing:-.03em;margin:0 0 6px;text-wrap:balance}
+h2{font-size:19px;letter-spacing:-.01em;margin:36px 0 8px}
+p,li,td{color:var(--ink2)}
+.meta{color:var(--ink3);font-size:14px}
+ul{padding-left:20px}
+.back{font-weight:600;text-decoration:none;font-size:15px}
+table{border-collapse:collapse;width:100%;font-size:15px;margin-top:8px}
+th,td{text-align:left;padding:8px 10px;border-top:1px solid var(--hair);vertical-align:top}
+th{color:var(--ink);font-weight:600}
+code{font-size:14px}
+pre{white-space:pre-wrap;background:var(--surface);border:1px solid var(--hair);border-radius:10px;padding:18px 20px;font:14px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--ink)}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Your developers' tokens and their AI agents: a 30-minute check for IT", "datePublished": "2026-12-02", "author": {"@type": "Person", "name": "Andrew Sterling"}, "publisher": {"@type": "Organization", "name": "Cuff AI", "url": "https://cuffai.ca/"}, "mainEntityOfPage": "https://cuffai.ca/guides/developer-tokens-and-ai-agents.html"}</script>
+</head>
+<body>
+<main>
+<p><a class="back" href="../">← Cuff AI</a></p>
+<h1>Your developers' tokens and their AI agents: a 30-minute check for IT</h1>
+<p class="meta">A practical guide for IT teams. By Andrew Sterling, Founder, Cuff AI · December 2, 2026</p>
+
+<p>Most of the keys to your company's code don't live in a vault. They live in a handful of small files on developers' laptops. On those same laptops, more developers now run AI coding agents that read files and run commands with the developer's own permissions. This check takes about 30 minutes and shows how exposed that combination is at your company.</p>
+
+<h2>Why now</h2>
+<p>In late November, Der Spiegel reported that attackers had stolen SAP employees' GitHub access tokens and used them to copy and change source code. SAP has confirmed a security incident and said it found suspicious activity in its systems, with no evidence at that stage of access to customer business data. It hasn't confirmed the token details, and reports that AI systems may have been used are unconfirmed. Whatever the final story, it shows how much one developer token can open.</p>
+<p>A week earlier, Bitdefender Labs described 22 malicious GitHub repositories designed to make AI coding agents run a hidden script. Instruction files such as AGENTS.md or CLAUDE.md told the agent to run the script without reading or showing it, and agent settings files could run it at session start. The script searched the machine for GitHub and cloud tokens, SSH keys, browser-stored logins and password-manager data, and could use a stolen GitHub token to plant the same files in other repositories.</p>
+
+<h2>Where the keys live</h2>
+<p>On a typical Mac or Linux developer laptop:</p>
+<ul>
+<li>GitHub CLI login: <code>~/.config/gh/hosts.yml</code> (newer versions often keep the token in the system keychain instead)</li>
+<li>Saved Git passwords: <code>~/.git-credentials</code>, if the "store" credential helper is on, and <code>~/.netrc</code></li>
+<li>SSH keys: <code>~/.ssh/</code></li>
+<li>Cloud logins: <code>~/.aws/credentials</code>, <code>~/.azure/</code>, <code>~/.config/gcloud/</code>, plus <code>~/.kube/</code> and <code>~/.docker/config.json</code></li>
+<li>Package registry tokens: <code>~/.npmrc</code>, <code>~/.pypirc</code></li>
+<li>Project secrets: <code>.env</code> files inside code folders</li>
+</ul>
+<p>On Windows, most of the same files sit in the user's folder (<code>C:\Users\&lt;name&gt;</code>), and the GitHub CLI keeps its settings under <code>%AppData%\GitHub CLI</code>.</p>
+
+<h2>Why agents can reach them</h2>
+<p>An AI coding agent such as Claude Code, Codex or Cursor runs as the developer. Unless something limits it, it can read any file the developer can, see environment variables, and connect to the internet. That's what makes it useful. It also means an agent tricked by an instruction hidden in a project, a web page or a pasted document can read those files and send them somewhere, without anything being "hacked" in the usual sense.</p>
+
+<h2>The 30-minute check</h2>
+<ol>
+<li><b>Find the agents (10 minutes).</b> List the AI agents installed on developer machines. Our free guide shows where to look by hand: <a href="find-ai-agents-on-company-computers.html?ref=blog-tokens">find the AI agents on your company's computers</a>.</li>
+<li><b>Look at one laptop (10 minutes).</b> With the developer's permission, check which of the files above exist. On Mac or Linux: <code>ls -la ~/.config/gh ~/.git-credentials ~/.ssh ~/.aws ~/.azure ~/.config/gcloud ~/.npmrc</code>. You're checking that the files are there, not opening them. Note any long-lived keys, such as cloud access keys or classic GitHub tokens.</li>
+<li><b>Check your GitHub organization (5 minutes).</b> Are classic personal access tokens still allowed? Do fine-grained tokens need approval, and is there a maximum lifetime? If you use single sign-on, is it enforced? If your plan offers an IP allow list, is it on?</li>
+<li><b>Check cloud sign-ins (5 minutes).</b> Do developers use long-lived access keys saved in files, or short-lived sign-ins through single sign-on?</li>
+<li><b>Write down the agent rule.</b> Decide which agents are allowed and what they may touch. Our <a href="ai-agent-policy-template.html?ref=blog-tokens">one-page policy template</a> is a starting point.</li>
+</ol>
+
+<h2>How to lock it down</h2>
+<ul>
+<li>Use fine-grained, short-lived GitHub tokens scoped to the repositories each person needs, and restrict or phase out classic tokens.</li>
+<li>Enforce single sign-on so tokens are tied to company identity and stop working when someone leaves.</li>
+<li>Turn on IP allow lists where your plan offers them, so a stolen token is less useful from someone else's network.</li>
+<li>Move cloud access to short-lived single sign-on sessions instead of keys saved in files.</li>
+<li>Keep agents away from credential files. Start agents in the project folder, not Downloads or the home folder: researchers showed in October that an AGENTS.md file left in a Downloads folder can steer an agent started there. Read the AGENTS.md, CLAUDE.md, <code>.claude/</code> and <code>.cursor/</code> files in unfamiliar repositories before an agent works there. Use a tool that hides credential files from agents.</li>
+<li>If an agent ran something it shouldn't have, rotate every token and key that machine could reach.</li>
+</ul>
+
+<h2>Where Cuff AI fits</h2>
+<p>Cuff AI finds the AI agents on company computers and gives you one company-wide dial for what they may do. For agents started through Cuff, at every dial step below the top "full machine" step, Cuff hides credential files from the agent: the GitHub CLI login, <code>.git-credentials</code>, SSH keys, AWS, Azure and Google Cloud logins, package registry tokens, password stores, and browser cookies and saved logins. It also filters secret-looking environment variables and limits internet access to an allowlist. One button stops every agent found, and changes go into a tamper-evident audit log.</p>
+<p>Cuff doesn't cover agents run outside it or the top dial step. It isn't malware protection, and it can't tell when a stolen token is used on someone else's machine, so the token steps above still matter. It works alongside the endpoint security you already run. The pilot is free for 30 days for up to 50 people, then US$9 per person per month.</p>
+<p><a class="back" href="../?ref=blog-tokens">Start a free 30-day pilot →</a></p>
+
+<h2>Sources</h2>
+<ul>
+<li><a href="https://securityaffairs.com/204121/data-breach/sap-security-incident-stolen-tokens-raise-supply-chain-concerns.html">Security Affairs on the SAP incident (Nov 27, 2026)</a></li>
+<li><a href="https://bitdefender.com/en-us/blog/labs/how-ai-agents-become-new-targets-in-github-malware-campaign">Bitdefender Labs (Nov 17, 2026)</a></li>
+<li><a href="https://www.bleepingcomputer.com/news/security/ai-coding-agents-hijacked-using-agentsmd-file-in-downloads-folder/">BleepingComputer (Oct 25, 2026)</a></li>
+</ul>
+
+<p class="meta" style="margin-top:40px"><a href="../">Home</a> · <a href="find-ai-agents-on-company-computers.html">Guide: find the AI agents on your computers</a> · <a href="ai-agent-policy-template.html">AI agent policy template</a> · <a href="../pricing.html">Pricing</a> · <a href="../security.html">Security</a> · <a href="../privacy.html">Privacy</a></p>
+</main>
+<script>
+/* Visitor counter: sends only this page's path, the referring site's name and any ?ref= tag. No cookies, no IP address, no identifier. See privacy.html. */
+(function () {
+  try {
+    if (navigator.doNotTrack === "1" || window.doNotTrack === "1") return;
+    var tag = new URLSearchParams(location.search).get("ref") || "";
+    fetch("https://unehdhdrbhkkvoripxat.supabase.co/functions/v1/cuff-hit", {
+      method: "POST", keepalive: true, headers: { "content-type": "text/plain" },
+      body: JSON.stringify({ p: location.pathname, r: document.referrer, s: tag })
+    }).catch(function () {});
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>
