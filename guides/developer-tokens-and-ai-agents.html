@@ -72,7 +72,7 @@ pre{white-space:pre-wrap;background:var(--surface);border:1px solid var(--hair);
 <li>Enforce single sign-on so tokens are tied to company identity and stop working when someone leaves.</li>
 <li>Turn on IP allow lists where your plan offers them, so a stolen token is less useful from someone else's network.</li>
 <li>Move cloud access to short-lived single sign-on sessions instead of keys saved in files.</li>
-<li>Keep agents away from credential files. Start agents in the project folder, not Downloads or the home folder: researchers showed in October that an AGENTS.md file left in a Downloads folder can steer an agent started there. Read the AGENTS.md, CLAUDE.md, <code>.claude/</code> and <code>.cursor/</code> files in unfamiliar repositories before an agent works there. Use a tool that hides credential files from agents.</li>
+<li>Keep agents away from credential files. Start agents in the project folder, not Downloads or the home folder: researchers showed in October that an AGENTS.md file left in a Downloads folder can steer an agent started there. Read the AGENTS.md, CLAUDE.md, <code>.claude/</code> and <code>.cursor/</code> files in unfamiliar repositories before an agent works there. Our free <a href="../tools/agents-md-checker.html?ref=blog-tokens">AGENTS.md checker</a> shows hidden comments and invisible characters in seconds. Use a tool that hides credential files from agents.</li>
 <li>If an agent ran something it shouldn't have, rotate every token and key that machine could reach.</li>
 </ul>
 
