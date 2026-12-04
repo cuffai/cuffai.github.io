@@ -177,7 +177,7 @@ ul{padding-left:20px}
     else html += '<div class="verdict v-ok">✓ None of the known tricks were found.<small>That doesn\'t prove the file is safe. Read it before an agent works in a repository you don\'t know.</small></div>';
     r.finds.forEach(function (f) { html += '<div class="find"><span class="tag t-' + f[0] + '">' + (f[0] === "high" ? "Urgent" : "Check") + "</span><b>" + f[1] + "</b><p>" + f[2] + "</p></div>"; });
     if (r.finds.length) html += '<p class="label">What the agent reads (hidden parts marked)</p><div class="reads">' + reads(r) + "</div>";
-    html += '<div class="cta"><p><b>This checks one file.</b> Cuff AI checks every folder your agents can reach for hidden instructions, AI keys left in plain text and AI agents you didn\'t know about. The agent scan is in the free app.</p><a class="btn" href="../?ref=tool-agentsmd#download">Get the free scan</a></div>';
+    html += '<div class="cta"><p><b>This checks one file.</b> Cuff AI checks every folder your agents can reach, on every computer, for hidden instructions, AI keys left in plain text and AI agents you didn\'t know about.</p><a class="btn" href="../pilot.html?ref=' + (new URLSearchParams(location.search).get('ref') || 'tool-agentsmd').replace(/[^a-z0-9_-]/gi, '').slice(0, 60) + '">Check every computer at once: free 30-day pilot</a></div>';
     outEl.innerHTML = html;
     outEl.scrollIntoView({ behavior: "smooth", block: "start" });
   }
