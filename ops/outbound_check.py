@@ -63,7 +63,7 @@ UNSHIPPED = [
 ]
 NEGATION = re.compile(
     r"\b(?:not|no|never|without|yet|isn't|aren't|don't|doesn't|won't|haven't|hasn't|lack|missing|"
-    r"coming|planned|roadmap|working on|later|before|until|instead)\b|n't\b", re.I)
+    r"coming|planned|roadmap|working on|in development|in progress|later|before|until|instead)\b|n't\b", re.I)
 
 COMPETITORS = r"\b(?:Zenity|Agent 365|Prompt Security|Lakera|Lasso Security|Noma|Aim Security|Pillar Security)\b"
 OPT_OUT = re.compile(r'reply\s+["“]?no thanks["”]?', re.I)
@@ -97,10 +97,13 @@ def check_text(text, fails, warns, allowed_emails, post=False):
         m = re.search(pat, text, re.I)
         if m:
             fails.append(f'banned: "{m.group(0)}" ({why})')
+    prev = ""
     for s in sentences(text):
+        ctx = (prev + " " + s) if prev.rstrip().endswith("?") else s   # a question heading answers for its sentence
+        prev = s
         for pat, name in UNSHIPPED:
             m = re.search(pat, s, re.I)
-            if m and not NEGATION.search(s):
+            if m and not NEGATION.search(ctx):
                 fails.append(f'unshipped feature claimed: {name} in "{s.strip()[:120]}" '
                              '(only mention it as not built yet)')
     for e in set(EMAIL_RE.findall(text)):
