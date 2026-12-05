@@ -39,6 +39,8 @@ BANNED = [
     (r"\$\s?3\s?M\b|\$\s?15\s?M\b|15\s?M post", "old round numbers ($3M / $15M); the round is $750K on a $7M cap"),
     (r"\bwe(?:'ve| have)? (?:helped|protected|secured) \d", "invented traction"),
     (r"\b(?:our|existing) customers\b", "there are no customers yet"),
+    (r"(?:antivirus|device management|endpoint (?:security|protection|tools?)|firewalls?)[^.]{0,60}(?:not|n't) (?:built|designed|made) to",
+     "outdated claim (Dec 2026): some endpoint products now detect or block AI agents"),
     (r"cuffai\.com|cuff\.ai\b|cufai\.ca", "wrong domain: use cuffai.ca"),
     (r"http://(?:www\.)?cuffai\.ca", "use https:// for cuffai.ca links"),
     (r"\{\{|\}\}|<(?:Company|TAG|GREETING|INTRO|Mon D|name|address)>|\[(?:Name|Company|First name)\]|\bTODO\b|\bXXX\b|lorem ipsum",
