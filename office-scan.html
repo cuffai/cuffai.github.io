@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free AI agent scan of your office | Cuff AI</title>
+<meta name="description" content="For IT providers in Canada: scan up to 5 of your own computers for AI agents, keys in files and hidden instructions, and get the report by email. Free for the first 5 providers.">
+<link rel="icon" href="icon-192.png">
+<link rel="canonical" href="https://cuffai.ca/office-scan.html">
+<style>
+:root{--bg:#F5F6F8;--surface:#FFFFFF;--hair:rgba(20,24,33,.09);--ink:#0F131B;--ink2:#4B5363;--ink3:#6E7684;color-scheme:light}
+@media (prefers-color-scheme: dark){:root{--bg:#0B0D11;--surface:#171A21;--hair:rgba(255,255,255,.08);--ink:#F3F5F8;--ink2:#AAB2C0;--ink3:#8790A0;color-scheme:dark}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+main{max-width:680px;margin:0 auto;padding-block:48px 72px;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+a{color:inherit}
+h1{font-size:34px;letter-spacing:-.03em;margin:0 0 6px;text-wrap:balance}
+h2{font-size:19px;letter-spacing:-.01em;margin:36px 0 8px}
+p,li,td{color:var(--ink2)}
+.meta{color:var(--ink3);font-size:14px}
+ul{padding-left:20px}
+.back{font-weight:600;text-decoration:none;font-size:15px}
+table{border-collapse:collapse;width:100%;font-size:15px;margin-top:8px}
+th,td{text-align:left;padding:8px 10px;border-top:1px solid var(--hair);vertical-align:top}
+th{color:var(--ink);font-weight:600}
+code{font-size:14px}
+
+pre{background:var(--surface);border:1px solid var(--hair);border-radius:8px;padding:10px 12px;overflow:auto;font-size:13px}
+.cta{display:inline-block;background:#2F6FEB;color:#fff;text-decoration:none;padding:11px 18px;border-radius:8px;font-weight:600;margin-top:8px}</style>
+</head>
+<body>
+<main>
+<p><a class="back" href="./">← Cuff AI</a></p>
+<h1>A free AI agent scan of your own office</h1>
+<p class="meta">For IT providers in Canada. Free for the first 5 providers, up to 5 of your own computers. No call needed.</p>
+
+<p>See the report your clients would get, using your own computers. It lists the AI agents found on each computer (Claude Code, Cursor, Codex and similar), tools wired into AI apps, AI keys saved in plain files (shown masked), files with hidden instructions for agents, a risk rating and what to fix first. Here's a <a href="press/sample-ai-agent-risk-assessment.pdf">sample report</a> for a made-up company.</p>
+<p>It takes about 10 minutes per computer. Everything is done by email.</p>
+
+<h2>1. Install Cuff on each computer</h2>
+<ul>
+<li><b>Windows 10 or 11:</b> <a href="https://github.com/cuffai/cuffai.github.io/releases/latest/download/Cuff-AI-Windows-Setup.exe">Cuff-AI-Windows-Setup.exe</a></li>
+<li><b>Mac (Apple Silicon):</b> <a href="https://github.com/cuffai/cuffai.github.io/releases/latest/download/Cuff-AI-macOS.dmg">Cuff-AI-macOS.dmg</a>. Drag it to Applications and open it once.</li>
+</ul>
+<p class="meta">The installers aren't code-signed yet. On Windows, click <b>More info</b> then <b>Run anyway</b>. On a Mac, right-click the app and choose <b>Open</b> the first time.</p>
+
+<h2>2. Run the scan</h2>
+<p>Sign in as the person who normally uses the computer, because AI agents are installed in each person's own folders. The scan only reads. It changes nothing on the computer.</p>
+<p><b>Windows:</b> download <a href="tools/assessment/collect-windows.ps1" download>collect-windows.ps1</a>, open PowerShell in your Downloads folder and run:</p>
+<pre>powershell -ExecutionPolicy Bypass -File .\collect-windows.ps1 -Company "Your company"</pre>
+<p><b>Mac:</b> download <a href="tools/assessment/collect-mac-linux.sh" download>collect-mac-linux.sh</a>, open Terminal and run:</p>
+<pre>sh ~/Downloads/collect-mac-linux.sh "Your company"</pre>
+<p>Each computer saves one small results file and prints where it is: <code>C:\ProgramData\CuffAssessment</code> on Windows, or the <code>CuffAssessment</code> folder in your home folder on a Mac. You can also push the same script through the remote-management tool you already use.</p>
+
+<h2>3. Email us the results files</h2>
+<p>Send the files, one per computer, to <a href="mailto:info.cuffai@gmail.com?subject=Office%20scan%20results">info.cuffai@gmail.com</a> from your work email, with your company name in the subject. Your report comes back by email within 2 business days.</p>
+<p><a class="cta" href="mailto:info.cuffai@gmail.com?subject=Office%20scan%20results">Email your results</a></p>
+
+<h2>What the results files hold</h2>
+<ul>
+<li>Computer name, operating system and the AI agents found.</li>
+<li>Findings with the file location. Keys show only their first and last few characters, and home folders show as ~.</li>
+<li>No file contents, full keys or passwords, and no person's name: each person is a short code.</li>
+</ul>
+<p>We use the files only to make your report and delete them within 30 days of sending it. More on our <a href="privacy.html">privacy page</a>.</p>
+
+<h2>Good to know</h2>
+<ul>
+<li>It's new. We have tested the scan on Windows and Mac, and haven't run it for a paying client yet. We'd value your honest opinion of the report.</li>
+<li>The report is a point-in-time picture, not a certification or a guarantee.</li>
+<li>Free means your own office only. If you'd like to run it for clients under your own name, reply to the email with your report and we'll send the details. More on <a href="partners.html#assessment">working with us</a>.</li>
+<li>Cuff AI is a Canadian startup based in Hamilton, Ontario, and is not yet incorporated.</li>
+</ul>
+
+<p class="meta" style="margin-top:40px"><a href="./">Home</a> · <a href="partners.html">Partners</a> · <a href="security.html">Security</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></p>
+</main>
+<script>
+/* Visitor counter: sends only this page's path, the referring site's name and any ?ref= tag. No cookies, no IP address, no identifier. See privacy.html. */
+(function () {
+  try {
+    if (navigator.doNotTrack === "1" || window.doNotTrack === "1") return;
+    var tag = new URLSearchParams(location.search).get("ref") || "";
+    fetch("https://unehdhdrbhkkvoripxat.supabase.co/functions/v1/cuff-hit", {
+      method: "POST", keepalive: true, headers: { "content-type": "text/plain" },
+      body: JSON.stringify({ p: location.pathname, r: document.referrer, s: tag })
+    }).catch(function () {});
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>
