@@ -28,10 +28,10 @@ code{font-size:14px}
 <main>
 <p><a class="back" href="./">← Cuff AI</a></p>
 <h1>Security at Cuff AI</h1>
-<p class="meta">What protects your company's data and policies today, what isn't in place yet, and how to report a problem. Last updated November 23, 2026.</p>
+<p class="meta">What protects your company's data and policies today, what isn't in place yet, and how to report a problem. Last updated December 14, 2026.</p>
 
 <h2>The short version</h2>
-<p>Company data is stored in Canada. Company policies are signed so a computer can't be fed a fake one, computers sign every request they send, and the audit log is hash-chained so changes to past entries show up. Cuff is a young company: we don't have a SOC 2 report or an independent penetration test yet, and we say below exactly what is and isn't in place.</p>
+<p>Company data is stored in Canada. Company policies are signed so a computer can't be fed a fake one, computers sign every request they send, and the audit log is hash-chained so changes to past entries show up. Cuff is a young company: we don't have a SOC 2 report or an independent penetration test yet, and we say below exactly what is and isn't in place. Cuff AI is not incorporated yet; it's run by its founder in Hamilton, Ontario.</p>
 
 <h2>Where your data lives</h2>
 <ul>
@@ -52,9 +52,25 @@ code{font-size:14px}
 <li><b>No third-party trackers.</b> This website and the console load no advertising or analytics scripts and use self-hosted fonts. The website's visit counter stores no cookies, IP addresses or identifiers.</li>
 </ul>
 
+<h2>What protects each computer today</h2>
+<ul>
+<li><strong>The dial.</strong> Agents started through Cuff get only the access the dial allows, from look-only up to full machine access. Edits can be reviewed before they land and rolled back.</li>
+<li><strong>A private control panel.</strong> The desktop app's panel listens only on the computer itself (127.0.0.1). Every request needs a secret key that's created fresh each time Cuff starts and must come from the panel's own page.</li>
+<li><strong>A locked-down page.</strong> The panel sends a Content-Security-Policy and can't be embedded in another site.</li>
+<li><strong>Checkable downloads.</strong> Every release publishes SHA-256 checksums for each installer.</li>
+</ul>
+
+<h2>The free office scan</h2>
+<ul>
+<li>The <a href="office-scan.html">office scan</a> scripts only read. They change nothing on the computer.</li>
+<li>You choose whether to email us the results file. We use it only to make your report and delete it within 30 days of sending the report.</li>
+</ul>
+
 <h2>What isn't in place yet</h2>
 <p>We'd rather you hear this from us:</p>
 <ul>
+<li><strong>Not incorporated yet.</strong> Cuff AI isn't a registered company yet. We'll update this page when it is.</li>
+<li><strong>No security team.</strong> Cuff is run by one founder, so there's no dedicated security staff or 24/7 on-call yet.</li>
 <li><b>No independent audit yet.</b> Cuff has no SOC 2 report, ISO 27001 certificate or CyberSecure Canada certification yet, and hasn't had an independent penetration test. These are planned.</li>
 <li><b>The Mac and Windows installers aren't code-signed yet,</b> so your computer may warn that the publisher is unknown the first time. Every release publishes SHA-256 checksums so you can check the download. Signing is being set up.</li>
 <li><b>Enforcement against a local administrator</b> isn't built yet. Someone with admin rights on a computer can stop Cuff on it; the console will show that computer has stopped checking in.</li>
