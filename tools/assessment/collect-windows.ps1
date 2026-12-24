@@ -12,6 +12,7 @@ if (-not $cuff) {
 }
 if (-not $cuff) { Write-Error "Cuff isn't installed on this computer. Install Cuff first (scan-only is fine)."; exit 2 }
 New-Item -ItemType Directory -Force -Path $Out | Out-Null
-$line = & $cuff assess collect --out $Out --company $Company | Select-Object -First 1
+# Check the user's profile folder for AI keys in plain files and hidden instructions (names and masked keys only).
+$line = & $cuff assess collect --out $Out --company $Company --folder $env:USERPROFILE | Select-Object -First 1
 $path = ($line -replace '^Assessment scan saved: ', '').Trim()
 Get-Content -Raw $path
