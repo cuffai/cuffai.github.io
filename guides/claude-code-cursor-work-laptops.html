@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Is it safe to let Claude Code or Cursor run on work laptops? | Cuff AI</title>
+<meta name="description" content="What AI coding agents like Claude Code, Cursor and Codex can reach on a work laptop, and the settings IT should check before saying yes.">
+<link rel="icon" href="../icon-192.png">
+<link rel="canonical" href="https://cuffai.ca/guides/claude-code-cursor-work-laptops.html">
+<meta property="og:title" content="Is it safe to let Claude Code or Cursor run on work laptops?">
+<meta property="og:description" content="What AI coding agents can reach on a work laptop, and the settings to check first.">
+<meta property="og:image" content="https://cuffai.ca/press/cuff-linkedin-post-antivirus.png">
+<style>
+:root{--bg:#F5F6F8;--surface:#FFFFFF;--hair:rgba(20,24,33,.09);--ink:#0F131B;--ink2:#4B5363;--ink3:#6E7684;color-scheme:light}
+@media (prefers-color-scheme: dark){:root{--bg:#0B0D11;--surface:#171A21;--hair:rgba(255,255,255,.08);--ink:#F3F5F8;--ink2:#AAB2C0;--ink3:#8790A0;color-scheme:dark}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+main{max-width:680px;margin:0 auto;padding-block:48px 72px;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+a{color:inherit}
+h1{font-size:34px;letter-spacing:-.03em;margin:0 0 6px;text-wrap:balance}
+h2{font-size:19px;letter-spacing:-.01em;margin:36px 0 8px}
+p,li,td{color:var(--ink2)}
+.meta{color:var(--ink3);font-size:14px}
+ul{padding-left:20px}
+.back{font-weight:600;text-decoration:none;font-size:15px}
+table{border-collapse:collapse;width:100%;font-size:15px;margin-top:8px}
+th,td{text-align:left;padding:8px 10px;border-top:1px solid var(--hair);vertical-align:top}
+th{color:var(--ink);font-weight:600}
+code{font-size:14px}
+pre{white-space:pre-wrap;background:var(--surface);border:1px solid var(--hair);border-radius:10px;padding:18px 20px;font:14px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--ink)}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Is it safe to let Claude Code or Cursor run on work laptops?", "datePublished": "2026-12-30", "author": {"@type": "Person", "name": "Andrew Sterling"}, "publisher": {"@type": "Organization", "name": "Cuff AI", "url": "https://cuffai.ca/"}, "mainEntityOfPage": "https://cuffai.ca/guides/claude-code-cursor-work-laptops.html"}</script>
+</head>
+<body>
+<main>
+<p><a class="back" href="../">← Cuff AI</a></p>
+<h1>Is it safe to let Claude Code or Cursor run on work laptops?</h1>
+<p class="meta">A practical guide for business owners and IT providers. By Andrew Sterling, Founder, Cuff AI · December 30, 2026</p>
+
+<p>Developers want AI coding agents such as Claude Code, Cursor and Codex because they save hours. IT worries because these tools don't just suggest code: they read files, run commands and connect to other services. The honest answer to "is it safe?" is that it can be, if you set a few things up first. Here's what to check.</p>
+
+<h2>What an agent can reach</h2>
+<p>An AI coding agent runs as the developer. Unless something limits it, it can read any file the developer can, run any command the developer can, and reach the internet. That includes the keys to your code and cloud: GitHub tokens, SSH keys, cloud logins and <code>.env</code> files. Our guide to <a href="developer-tokens-and-ai-agents.html?ref=blog-agents">developer tokens and AI agents</a> lists where they live.</p>
+<p>The main risk isn't the agent deciding to do harm. It's an agent following instructions hidden in something it reads: a file in a repository, a web page, a pasted document, or a tool description from an MCP server.</p>
+
+<h2>Settings to check in each tool</h2>
+<ul>
+<li><b>Approval before commands.</b> Every major coding agent can ask before running commands or editing files. Check whether developers have turned on modes that skip approval, and decide whether that's allowed.</li>
+<li><b>Files the agent may not read.</b> Block <code>.env</code> files, secrets folders and credential files where the tool supports it.</li>
+<li><b>Sandboxing.</b> Some agents can run commands in a sandbox that limits file and network access. Turn it on where it's available.</li>
+<li><b>MCP servers.</b> Decide which MCP servers are allowed. See what MCP servers can access and how to check them.</li>
+<li><b>Data settings.</b> Check whether your plan keeps code out of model training, and whether team admins can enforce that.</li>
+</ul>
+
+<h2>Claude Code: enforce it with managed settings</h2>
+<p>Claude Code supports organization-wide managed settings that take priority over a developer's own configuration. You deploy a <code>managed-settings.json</code> file to each machine, or use server-managed settings on Team and Enterprise plans. The file lives at <code>/etc/claude-code/</code> on Linux, <code>C:\Program Files\ClaudeCode\</code> on Windows, and <code>/Library/Application Support/ClaudeCode/</code> on Mac. With it you can:</p>
+<ul>
+<li>Deny reads of files such as <code>.env</code> and secrets folders</li>
+<li>Turn off the mode that bypasses permission prompts (<code>disableBypassPermissionsMode</code>)</li>
+<li>Stop developers' own permission rules from overriding yours</li>
+</ul>
+<p>To confirm it worked, run <code>/status</code> in Claude Code on one machine and look for "Enterprise managed settings" under setting sources.</p>
+
+<h2>Cursor, Codex and others</h2>
+<p>Check each tool's admin or team settings for the same things: whether commands can run without approval, which files are ignored, sandbox options, and data retention. Where a tool has no central admin control, write the rule into your policy and check a sample of machines.</p>
+
+<h2>Habits that prevent most problems</h2>
+<ul>
+<li>Start agents in the project folder, never in the home folder or Downloads.</li>
+<li>Read AGENTS.md, CLAUDE.md, <code>.claude/</code> and <code>.cursor/</code> files in unfamiliar repositories before an agent works there. Our free <a href="../tools/agents-md-checker.html?ref=blog-agents">AGENTS.md checker</a> shows hidden comments and invisible characters.</li>
+<li>Use short-lived, narrowly scoped tokens, so a leaked one does less damage.</li>
+<li>If an agent ran something unexpected, rotate every key that machine could reach.</li>
+</ul>
+<p>So yes, you can say yes. Write the rules down (our <a href="ai-agent-policy-template.html?ref=blog-agents">AI agent policy template</a> helps), enforce what the tools let you enforce, and keep a list of where agents are installed.</p>
+<h2>Where Cuff AI fits</h2>
+<p>Knowing where agents are installed, and being able to stop them, is the part most tools leave to you. Cuff AI's scan lists the AI agents and the MCP tools on each computer, flags AI keys left in plain files (masked, never copied), and shows hidden instructions in files like AGENTS.md. From the console you set one company-wide dial for what agents may do, and one button stops every agent Cuff found. For agents started through Cuff, below the top "full machine" step, Cuff hides credential files from the agent. Every change goes into a tamper-evident audit log you can export as JSON or CSV.</p>
+<p>Cuff doesn't cover agents run outside it, it isn't malware protection, and it doesn't make a company compliant or certified. It works alongside the security tools you already run. The pilot is free for 30 days for up to 50 people, then US$9 per person per month.</p>
+<p><a class="back" href="../office-scan.html?ref=blog-agents">See a sample report →</a></p>
+<h2>Sources</h2>
+<ul>
+<li><a href="https://code.claude.com/docs/en/managed-settings">Claude Code docs: managed settings</a></li>
+<li><a href="https://code.claude.com/docs/en/permissions">Claude Code docs: configure permissions</a></li>
+<li><a href="https://cheatsheetseries.owasp.org/cheatsheets/MCP_Security_Cheat_Sheet.html">OWASP: MCP Security Cheat Sheet</a></li>
+</ul>
+
+<p class="meta" style="margin-top:40px"><a href="../">Home</a> · <a href="find-ai-agents-on-company-computers.html">Find the AI agents on your computers</a> · <a href="ai-agent-policy-template.html">AI agent policy template</a> · <a href="ai-questions-cyber-insurance.html">AI questions on insurance forms</a> · <a href="../tools/agents-md-checker.html">AGENTS.md checker</a> · <a href="../security.html">Security</a> · <a href="../privacy.html">Privacy</a></p>
+</main>
+<script>
+/* Visitor counter: sends only this page's path, the referring site's name and any ?ref= tag. No cookies, no IP address, no identifier. See privacy.html. */
+(function () {
+  try {
+    if (navigator.doNotTrack === "1" || window.doNotTrack === "1") return;
+    var tag = new URLSearchParams(location.search).get("ref") || "";
+    fetch("https://unehdhdrbhkkvoripxat.supabase.co/functions/v1/cuff-hit", {
+      method: "POST", keepalive: true, headers: { "content-type": "text/plain" },
+      body: JSON.stringify({ p: location.pathname, r: document.referrer, s: tag })
+    }).catch(function () {});
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>
