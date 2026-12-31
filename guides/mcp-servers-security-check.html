@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MCP servers: what they can access and how to check them | Cuff AI</title>
+<meta name="description" content="MCP servers connect AI agents to files, apps and data. What they can reach, where their config files live on each computer, and a 20-minute check.">
+<link rel="icon" href="../icon-192.png">
+<link rel="canonical" href="https://cuffai.ca/guides/mcp-servers-security-check.html">
+<meta property="og:title" content="MCP servers: what they can access and how to check them">
+<meta property="og:description" content="What MCP servers can reach, where they're configured, and a 20-minute check.">
+<meta property="og:image" content="https://cuffai.ca/press/cuff-linkedin-post-antivirus.png">
+<style>
+:root{--bg:#F5F6F8;--surface:#FFFFFF;--hair:rgba(20,24,33,.09);--ink:#0F131B;--ink2:#4B5363;--ink3:#6E7684;color-scheme:light}
+@media (prefers-color-scheme: dark){:root{--bg:#0B0D11;--surface:#171A21;--hair:rgba(255,255,255,.08);--ink:#F3F5F8;--ink2:#AAB2C0;--ink3:#8790A0;color-scheme:dark}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+main{max-width:680px;margin:0 auto;padding-block:48px 72px;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+a{color:inherit}
+h1{font-size:34px;letter-spacing:-.03em;margin:0 0 6px;text-wrap:balance}
+h2{font-size:19px;letter-spacing:-.01em;margin:36px 0 8px}
+p,li,td{color:var(--ink2)}
+.meta{color:var(--ink3);font-size:14px}
+ul{padding-left:20px}
+.back{font-weight:600;text-decoration:none;font-size:15px}
+table{border-collapse:collapse;width:100%;font-size:15px;margin-top:8px}
+th,td{text-align:left;padding:8px 10px;border-top:1px solid var(--hair);vertical-align:top}
+th{color:var(--ink);font-weight:600}
+code{font-size:14px}
+pre{white-space:pre-wrap;background:var(--surface);border:1px solid var(--hair);border-radius:10px;padding:18px 20px;font:14px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--ink)}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "MCP servers: what they can access and how to check them", "datePublished": "2026-12-31", "author": {"@type": "Person", "name": "Andrew Sterling"}, "publisher": {"@type": "Organization", "name": "Cuff AI", "url": "https://cuffai.ca/"}, "mainEntityOfPage": "https://cuffai.ca/guides/mcp-servers-security-check.html"}</script>
+</head>
+<body>
+<main>
+<p><a class="back" href="../">← Cuff AI</a></p>
+<h1>MCP servers: what they can access and how to check them</h1>
+<p class="meta">A practical guide for business owners and IT providers. By Andrew Sterling, Founder, Cuff AI · December 31, 2026</p>
+
+<p>MCP (Model Context Protocol) is the standard way AI apps connect to tools and data. An MCP server might give an AI assistant access to your files, your GitHub, your database, your email or your browser. They're quick to install, often with one line copied from a website, and that's exactly why IT should know which ones are on company computers.</p>
+
+<h2>What an MCP server can do</h2>
+<p>An MCP server is a small program that offers "tools" to an AI app such as Claude Desktop, Cursor or an IDE plugin. The AI decides when to call those tools, and with what inputs, based on the conversation. A local MCP server usually runs with the user's own permissions, so it can reach whatever the user can.</p>
+<p>The risks security researchers point to:</p>
+<ul>
+<li><b>Too much access.</b> A file server pointed at the whole home folder, or a database server with write access, gives the AI far more reach than the task needs.</li>
+<li><b>Hidden instructions.</b> The AI reads every tool description from every connected server. A malicious or compromised server can hide instructions there that steer the AI, including toward other servers' tools.</li>
+<li><b>Supply chain.</b> Many servers are installed straight from public package registries. A typo-squatted or hijacked package runs on the machine like any other program.</li>
+<li><b>Stored keys.</b> MCP config files often contain API keys in plain text.</li>
+</ul>
+
+<h2>Where MCP servers are configured</h2>
+<p>Each AI app keeps its own list. Common locations:</p>
+<table>
+<tr><th>App</th><th>Config file</th></tr>
+<tr><td>Claude Desktop</td><td>Mac: <code>~/Library/Application Support/Claude/claude_desktop_config.json</code><br>Windows: <code>%APPDATA%\Claude\claude_desktop_config.json</code></td></tr>
+<tr><td>Claude Code</td><td><code>.mcp.json</code> in a project; user-level servers in <code>~/.claude.json</code></td></tr>
+<tr><td>Cursor</td><td><code>~/.cursor/mcp.json</code>, or <code>.cursor/mcp.json</code> in a project</td></tr>
+<tr><td>VS Code</td><td><code>.vscode/mcp.json</code> in a project, or user settings</td></tr>
+<tr><td>Windsurf</td><td><code>~/.codeium/windsurf/mcp_config.json</code></td></tr>
+</table>
+<p>Project-level files travel with code, so a cloned repository can bring its own MCP servers with it.</p>
+
+<h2>A 20-minute check</h2>
+<ol>
+<li><b>List the servers (10 minutes).</b> On a few machines, open the files above and note each server's name and the command it runs.</li>
+<li><b>Check the source.</b> Is each one from a known publisher? Is the package name spelled exactly right?</li>
+<li><b>Check the reach.</b> Which folders, accounts or databases does each server get? Narrow file servers to the project folder, and prefer read-only access.</li>
+<li><b>Check for keys.</b> Note any API keys in the config files. Move them to a secret store where the app supports it, and rotate any that were shared.</li>
+<li><b>Decide the rule.</b> Write down which servers are allowed. Some tools can enforce an allowlist centrally; Claude Code, for example, supports a managed MCP configuration for organizations.</li>
+</ol>
+<p>Repositories can also carry instruction files that steer agents. Our free <a href="../tools/agents-md-checker.html?ref=blog-mcp">AGENTS.md checker</a> shows hidden comments and invisible characters in them.</p>
+<h2>Where Cuff AI fits</h2>
+<p>Step 1 is slow across more than a few machines. Cuff AI's scan lists the AI agents and the MCP tools on each computer, flags AI keys left in plain files (masked, never copied), and shows hidden instructions in files like AGENTS.md. From the console you set one company-wide dial for what agents may do, and one button stops every agent Cuff found. For agents started through Cuff, below the top "full machine" step, Cuff hides credential files from the agent. Every change goes into a tamper-evident audit log you can export as JSON or CSV.</p>
+<p>Cuff doesn't cover agents run outside it, it isn't malware protection, and it doesn't make a company compliant or certified. It works alongside the security tools you already run. The pilot is free for 30 days for up to 50 people, then US$9 per person per month.</p>
+<p><a class="back" href="../office-scan.html?ref=blog-mcp">See a sample report →</a></p>
+<h2>Sources</h2>
+<ul>
+<li><a href="https://cheatsheetseries.owasp.org/cheatsheets/MCP_Security_Cheat_Sheet.html">OWASP: MCP Security Cheat Sheet</a></li>
+<li><a href="https://modelcontextprotocol.io/docs/tutorials/security/security_best_practices">Model Context Protocol: security best practices</a></li>
+</ul>
+
+<p class="meta" style="margin-top:40px"><a href="../">Home</a> · <a href="find-ai-agents-on-company-computers.html">Find the AI agents on your computers</a> · <a href="ai-agent-policy-template.html">AI agent policy template</a> · <a href="ai-questions-cyber-insurance.html">AI questions on insurance forms</a> · <a href="../tools/agents-md-checker.html">AGENTS.md checker</a> · <a href="../security.html">Security</a> · <a href="../privacy.html">Privacy</a></p>
+</main>
+<script>
+/* Visitor counter: sends only this page's path, the referring site's name and any ?ref= tag. No cookies, no IP address, no identifier. See privacy.html. */
+(function () {
+  try {
+    if (navigator.doNotTrack === "1" || window.doNotTrack === "1") return;
+    var tag = new URLSearchParams(location.search).get("ref") || "";
+    fetch("https://unehdhdrbhkkvoripxat.supabase.co/functions/v1/cuff-hit", {
+      method: "POST", keepalive: true, headers: { "content-type": "text/plain" },
+      body: JSON.stringify({ p: location.pathname, r: document.referrer, s: tag })
+    }).catch(function () {});
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>
