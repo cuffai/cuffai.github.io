@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to block or allow AI apps on Windows and Mac | Cuff AI</title>
+<meta name="description" content="The practical options for controlling AI apps, browser extensions and AI sites on company Windows and Mac computers, and why an approved alternative comes first.">
+<link rel="icon" href="../icon-192.png">
+<link rel="canonical" href="https://cuffai.ca/guides/block-allow-ai-apps-windows-mac.html">
+<meta property="og:title" content="How to block or allow AI apps on Windows and Mac">
+<meta property="og:description" content="Practical ways to control AI apps, extensions and sites on Windows and Mac.">
+<meta property="og:image" content="https://cuffai.ca/press/cuff-linkedin-post-antivirus.png">
+<style>
+:root{--bg:#F5F6F8;--surface:#FFFFFF;--hair:rgba(20,24,33,.09);--ink:#0F131B;--ink2:#4B5363;--ink3:#6E7684;color-scheme:light}
+@media (prefers-color-scheme: dark){:root{--bg:#0B0D11;--surface:#171A21;--hair:rgba(255,255,255,.08);--ink:#F3F5F8;--ink2:#AAB2C0;--ink3:#8790A0;color-scheme:dark}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+main{max-width:680px;margin:0 auto;padding-block:48px 72px;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+a{color:inherit}
+h1{font-size:34px;letter-spacing:-.03em;margin:0 0 6px;text-wrap:balance}
+h2{font-size:19px;letter-spacing:-.01em;margin:36px 0 8px}
+p,li,td{color:var(--ink2)}
+.meta{color:var(--ink3);font-size:14px}
+ul{padding-left:20px}
+.back{font-weight:600;text-decoration:none;font-size:15px}
+table{border-collapse:collapse;width:100%;font-size:15px;margin-top:8px}
+th,td{text-align:left;padding:8px 10px;border-top:1px solid var(--hair);vertical-align:top}
+th{color:var(--ink);font-weight:600}
+code{font-size:14px}
+pre{white-space:pre-wrap;background:var(--surface);border:1px solid var(--hair);border-radius:10px;padding:18px 20px;font:14px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--ink)}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How to block or allow AI apps on Windows and Mac", "datePublished": "2027-01-01", "author": {"@type": "Person", "name": "Andrew Sterling"}, "publisher": {"@type": "Organization", "name": "Cuff AI", "url": "https://cuffai.ca/"}, "mainEntityOfPage": "https://cuffai.ca/guides/block-allow-ai-apps-windows-mac.html"}</script>
+</head>
+<body>
+<main>
+<p><a class="back" href="../">← Cuff AI</a></p>
+<h1>How to block or allow AI apps on Windows and Mac</h1>
+<p class="meta">A practical guide for business owners and IT providers. By Andrew Sterling, Founder, Cuff AI · January 1, 2027</p>
+
+<p>Once you know which AI tools your staff use (our <a href="shadow-ai-find-ai-tools-staff-use.html?ref=blog-block">shadow AI guide</a> shows how to find out), you'll want to allow some and block others. Here are the practical options, from simplest to strongest.</p>
+
+<h2>First: give people an approved option</h2>
+<p>If you block a tool people rely on and offer nothing in its place, many will switch to their personal phone or laptop, where you can see even less. Approve at least one AI assistant on a company account before you block anything, and say which one in your policy.</p>
+
+<h2>Block AI websites</h2>
+<ul>
+<li><b>DNS or web filtering.</b> Most business firewalls and DNS filters have an AI category, or you can list domains yourself (for example chatgpt.com, claude.ai, gemini.google.com, perplexity.ai). This works for every browser and app on the company network.</li>
+<li><b>Off the office network,</b> filtering only works if a filtering agent or always-on VPN runs on the laptop.</li>
+</ul>
+
+<h2>Control browser extensions</h2>
+<p>AI extensions can read every page a person visits. Chrome and Edge both support central policies to block all extensions except an allowlist (<code>ExtensionInstallBlocklist</code> set to <code>*</code>, plus <code>ExtensionInstallAllowlist</code>), or to block specific extension IDs. Push these through Google Admin, Intune, Group Policy or your Mac management tool.</p>
+
+<h2>Control desktop apps and agents on Windows</h2>
+<ul>
+<li><b>Remove local admin rights</b> so staff can't install most software. Note that many AI tools install per user, without admin rights, into the user's AppData folder.</li>
+<li><b>App Control for Business</b> (formerly Windows Defender Application Control) and <b>AppLocker</b> can allow or block programs by publisher, path or file hash, including programs in user folders. Deploy them through Intune or Group Policy, and test in audit mode first.</li>
+<li><b>Intune</b> can also deploy approved apps and report on what's installed.</li>
+</ul>
+
+<h2>Control desktop apps and agents on Mac</h2>
+<ul>
+<li><b>Standard (non-admin) accounts</b> stop many installs, but not apps copied into a user's own folder or tools installed from a terminal.</li>
+<li><b>A Mac management (MDM) tool</b> can deploy approved apps, report on installed software, and push configuration profiles.</li>
+<li><b>Binary authorization tools</b> such as Santa (open source) can allow or block programs by signing certificate or hash.</li>
+</ul>
+
+<h2>Agents need more than blocking</h2>
+<p>Command-line AI agents are often installed with a single terminal command and may run from a user's folder, so app blocking can miss them. For agents you do allow, the tools' own settings matter more: approval before commands, files they may not read, and which MCP servers they can use. See <a href="claude-code-cursor-work-laptops.html?ref=blog-block">is it safe to let Claude Code or Cursor run on work laptops?</a></p>
+
+<h2>Keep the list current</h2>
+<p>Write your allow and block decisions into a one-page policy (start from our <a href="ai-acceptable-use-policy-canada.html?ref=blog-block">AI acceptable use policy template</a>), and check again every few months. New AI tools appear weekly.</p>
+<h2>Where Cuff AI fits</h2>
+<p>Blocking tells you what's not allowed. You still need to know what's actually installed. Cuff AI's scan lists the AI agents and the MCP tools on each computer, flags AI keys left in plain files (masked, never copied), and shows hidden instructions in files like AGENTS.md. From the console you set one company-wide dial for what agents may do, and one button stops every agent Cuff found. For agents started through Cuff, below the top "full machine" step, Cuff hides credential files from the agent. Every change goes into a tamper-evident audit log you can export as JSON or CSV.</p>
+<p>Cuff doesn't cover agents run outside it, it isn't malware protection, and it doesn't make a company compliant or certified. It works alongside the security tools you already run. The pilot is free for 30 days for up to 50 people, then US$9 per person per month.</p>
+<p><a class="back" href="../office-scan.html?ref=blog-block">See a sample report →</a></p>
+<h2>Sources</h2>
+<ul>
+<li><a href="https://learn.microsoft.com/en-us/windows/security/application-security/application-control/app-control-for-business/">Microsoft Learn: App Control for Business</a></li>
+<li><a href="https://chromeenterprise.google/policies/#ExtensionInstallBlocklist">Chrome Enterprise policy list: ExtensionInstallBlocklist</a></li>
+<li><a href="https://github.com/northpolesec/santa">Santa binary authorization (GitHub)</a></li>
+</ul>
+
+<p class="meta" style="margin-top:40px"><a href="../">Home</a> · <a href="find-ai-agents-on-company-computers.html">Find the AI agents on your computers</a> · <a href="ai-agent-policy-template.html">AI agent policy template</a> · <a href="ai-questions-cyber-insurance.html">AI questions on insurance forms</a> · <a href="../tools/agents-md-checker.html">AGENTS.md checker</a> · <a href="../security.html">Security</a> · <a href="../privacy.html">Privacy</a></p>
+</main>
+<script>
+/* Visitor counter: sends only this page's path, the referring site's name and any ?ref= tag. No cookies, no IP address, no identifier. See privacy.html. */
+(function () {
+  try {
+    if (navigator.doNotTrack === "1" || window.doNotTrack === "1") return;
+    var tag = new URLSearchParams(location.search).get("ref") || "";
+    fetch("https://unehdhdrbhkkvoripxat.supabase.co/functions/v1/cuff-hit", {
+      method: "POST", keepalive: true, headers: { "content-type": "text/plain" },
+      body: JSON.stringify({ p: location.pathname, r: document.referrer, s: tag })
+    }).catch(function () {});
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>
